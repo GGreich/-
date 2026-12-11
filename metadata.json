@@ -1,0 +1,11 @@
+{
+  "name": "Remix Remix super nova",
+  "description": "Build a Telegram-like web app with real-time chats, voice calls, and end-to-end encryption using HTML and Firebase.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,598 @@
+{
+  "entities": {
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Public directory profile, Premium status, font color preference, and ECDH P-256 public key.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "username": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_]{3,32}$"
+        },
+        "usernameLower": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_]{3,32}$"
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "avatarColor": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "fontColor": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "isPremium": {
+          "type": "boolean"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "admin"]
+        },
+        "publicKeyJwk": {
+          "type": "object"
+        },
+        "keyFingerprint": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "discoverable": {
+          "type": "boolean"
+        },
+        "isOnline": {
+          "type": "boolean"
+        },
+        "lastSeen": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "username",
+        "usernameLower",
+        "bio",
+        "photoURL",
+        "avatarColor",
+        "fontColor",
+        "isPremium",
+        "role",
+        "publicKeyJwk",
+        "keyFingerprint",
+        "discoverable",
+        "isOnline",
+        "lastSeen",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document containing user email, accessible strictly by owner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 254
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "AdminGrant": {
+      "title": "AdminGrant",
+      "description": "Trusted admin marker document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "grantedAt"]
+    },
+    "Chat": {
+      "title": "Chat",
+      "description": "Direct, secret E2EE, group, saved, or bot chat room metadata.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["direct", "secret", "group", "saved", "bot"]
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "avatarColor": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "participantIds": {
+          "type": "array"
+        },
+        "isEncrypted": {
+          "type": "boolean"
+        },
+        "ttlSeconds": {
+          "type": "number"
+        },
+        "lastMessageCiphertext": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "lastMessageIv": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "lastMessageSenderId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "lastMessageSenderName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "lastMessageType": {
+          "type": "string",
+          "enum": ["text", "image", "voice", "file", "sticker", "call", "system"]
+        },
+        "lastMessageAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "title",
+        "description",
+        "avatarColor",
+        "createdBy",
+        "participantIds",
+        "isEncrypted",
+        "ttlSeconds",
+        "lastMessageCiphertext",
+        "lastMessageIv",
+        "lastMessageSenderId",
+        "lastMessageSenderName",
+        "lastMessageType",
+        "lastMessageAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMember": {
+      "title": "ChatMember",
+      "description": "Chat participant membership, role, wrapped group encryption key, typing & read cursors.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner", "admin", "member"]
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "username": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "avatarColor": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "encryptedRoomKey": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "encryptedRoomKeyIv": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "keySenderUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "typingAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastReadAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "role",
+        "displayName",
+        "username",
+        "avatarColor",
+        "encryptedRoomKey",
+        "encryptedRoomKeyIv",
+        "keySenderUid",
+        "typingAt",
+        "lastReadAt",
+        "joinedAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "End-to-end encrypted chat message supporting text, image, voice, file, sticker, bot reply, or call log.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chatId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "isFromBot": {
+          "type": "boolean"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["text", "image", "voice", "file", "sticker", "call", "system"]
+        },
+        "isEncrypted": {
+          "type": "boolean"
+        },
+        "ciphertext": {
+          "type": "string",
+          "maxLength": 450000
+        },
+        "iv": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "algorithm": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "senderKeyFingerprint": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "plaintextFallback": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "replyToId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "replyToSender": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "replyToCiphertext": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "replyToIv": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "mediaMeta": {
+          "type": "object"
+        },
+        "reactions": {
+          "type": "object"
+        },
+        "edited": {
+          "type": "boolean"
+        },
+        "deleted": {
+          "type": "boolean"
+        },
+        "expiresAtMs": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "chatId",
+        "senderId",
+        "senderName",
+        "isFromBot",
+        "type",
+        "isEncrypted",
+        "ciphertext",
+        "iv",
+        "algorithm",
+        "senderKeyFingerprint",
+        "plaintextFallback",
+        "replyToId",
+        "replyToSender",
+        "replyToCiphertext",
+        "replyToIv",
+        "mediaMeta",
+        "reactions",
+        "edited",
+        "deleted",
+        "expiresAtMs",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VideoPost": {
+      "title": "VideoPost",
+      "description": "SFW video feed item (strictly no 18+/adult/hentai content).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "authorUsername": { "type": "string", "maxLength": 32 },
+        "authorIsPremium": { "type": "boolean" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 300 },
+        "sourceType": { "type": "string", "enum": ["data", "url"] },
+        "videoUrl": { "type": "string", "maxLength": 750000 },
+        "adultContentAttested": { "type": "boolean" },
+        "likes": { "type": "object" },
+        "reports": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "authorUid",
+        "authorName",
+        "authorUsername",
+        "authorIsPremium",
+        "title",
+        "description",
+        "sourceType",
+        "videoUrl",
+        "adultContentAttested",
+        "likes",
+        "reports",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CreatedBot": {
+      "title": "CreatedBot",
+      "description": "User-created bot registered through @Mother BotFather.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "username": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[a-zA-Z0-9_]{4,32}$" },
+        "usernameLower": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[a-z0-9_]{4,32}$" },
+        "description": { "type": "string", "maxLength": 250 },
+        "token": { "type": "string", "maxLength": 128 },
+        "greeting": { "type": "string", "maxLength": 400 },
+        "commands": { "type": "object" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "name",
+        "username",
+        "usernameLower",
+        "description",
+        "token",
+        "greeting",
+        "commands",
+        "isActive",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CallSession": {
+      "title": "CallSession",
+      "description": "WebRTC audio/video call signaling session.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "chatId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "callerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "callerName": { "type": "string", "maxLength": 80 },
+        "calleeUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "calleeName": { "type": "string", "maxLength": 80 },
+        "participantIds": { "type": "array" },
+        "callType": { "type": "string", "enum": ["audio", "video"] },
+        "status": { "type": "string", "enum": ["ringing", "active", "ended", "declined", "missed"] },
+        "offer": { "type": "object" },
+        "answer": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "chatId",
+        "callerUid",
+        "callerName",
+        "calleeUid",
+        "calleeName",
+        "participantIds",
+        "callType",
+        "status",
+        "offer",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "IceCandidateDoc": {
+      "title": "IceCandidateDoc",
+      "description": "WebRTC ICE candidate exchanged via Firestore subcollection.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "candidate": { "type": "string", "maxLength": 2048 },
+        "sdpMid": { "type": "string", "maxLength": 64 },
+        "sdpMLineIndex": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "candidate", "sdpMid", "sdpMLineIndex", "createdAt"]
+    },
+    "UsernameLookup": {
+      "title": "UsernameLookup",
+      "description": "Exact lowercase @username to uid directory mapping (zero PII).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[a-zA-Z0-9_]{3,32}$" },
+        "usernameLower": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[a-z0-9_]{3,32}$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "usernameLower", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Public directory profile, Premium flag, font color, and ECDH public key."
+    },
+    "/usernames/{usernameLower}": {
+      "schema": { "$ref": "#/entities/UsernameLookup" },
+      "description": "Exact lowercase @username lookup mapping to user UID."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII (email), owner-only read/write."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminGrant" },
+      "description": "Admin role grants."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/Chat" },
+      "description": "Chat room metadata bounded to <= 25 participants."
+    },
+    "/chats/{chatId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/ChatMember" },
+      "description": "Chat membership, role, wrapped group room key, and typing/read timestamps."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Encrypted chat messages subcollection."
+    },
+    "/videos/{videoId}": {
+      "schema": { "$ref": "#/entities/VideoPost" },
+      "description": "SFW video posts feed."
+    },
+    "/bots/{botId}": {
+      "schema": { "$ref": "#/entities/CreatedBot" },
+      "description": "Bots created via @Mother BotFather."
+    },
+    "/calls/{callId}": {
+      "schema": { "$ref": "#/entities/CallSession" },
+      "description": "WebRTC audio/video call signaling session."
+    },
+    "/calls/{callId}/offerCandidates/{candidateId}": {
+      "schema": { "$ref": "#/entities/IceCandidateDoc" },
+      "description": "Caller WebRTC ICE candidates."
+    },
+    "/calls/{callId}/answerCandidates/{candidateId}": {
+      "schema": { "$ref": "#/entities/IceCandidateDoc" },
+      "description": "Callee WebRTC ICE candidates."
+    }
+  }
+}
