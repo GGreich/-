@@ -77,7 +77,10 @@ export function AuthScreen({ isDark, onToggleTheme }: AuthScreenProps) {
       } else if (msg.includes('popup-blocked')) {
         setError('Браузер заблокировал всплывающее окно Google. Разрешите всплывающие окна для сайта.');
       } else if (msg.includes('unauthorized-domain')) {
-        setError('Этот домен не добавлен в список разрешённых доменов Firebase Auth.');
+        const host = typeof window !== 'undefined' ? window.location.hostname : '';
+        setError(
+          `Домен ${host || 'сайта'} не добавлен в Firebase Console → Authentication → Settings → Authorized domains.`,
+        );
       } else if (msg.includes('network-request-failed')) {
         setError('Ошибка сети при подключении к Google. Проверьте интернет-соединение.');
       } else {
